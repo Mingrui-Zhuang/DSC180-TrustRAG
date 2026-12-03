@@ -8,6 +8,10 @@ UC San Diego DSC180A capstone project on diagnosing and correcting failures in r
 
 We plan to reproduce a selected Doctor-RAG experiment, then run a small controlled experiment comparing explicit failure diagnosis with direct correction selection.
 
+## D2R-RAG reproduction
+
+The [D2R-RAG reproduction](d2r-rag-reproduction/README.md) includes the pinned upstream source, experiment runners, saved LinUCB policies and results. The [Thompson sampling comparison](results/hotpotqa-thompson-01/REPORT.md) includes the 500-question evaluation table.
+
 ## Doctor-RAG reproduction
 
 Doctor-RAG diagnoses a failed agentic RAG trajectory, predicts the error type and earliest failure point, and applies a targeted repair while reusing earlier valid work.
