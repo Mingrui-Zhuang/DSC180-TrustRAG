@@ -15,7 +15,7 @@ In a smaller-scale verification experiment of *RLSeek: Evidence-Grounded Reasoni
 
 ## Files
 - `run_pilot.py`: builds the sample, runs both prompts, scores with RLSeek's `ragtruth_grpo.compute_score`
-- `prompts/plain_cot.txt`, `prompts/quote_first.txt`: the exact prompts (`@@SRC@@` and `@@RESP@@` are filled in per example)
+- `plain_cot.txt`, `quote_first.txt`: the exact prompts (`@@SRC@@` and `@@RESP@@` are filled in per example)
 - `requirements.txt`: Python dependencies
 
 ## Settings
