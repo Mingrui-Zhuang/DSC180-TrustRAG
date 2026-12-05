@@ -27,8 +27,8 @@ Doctor-RAG diagnoses a failed agentic RAG trajectory, predicts the error type an
 | Comparison | Full rerun versus Doctor-RAG local repair |
 | Evaluation | Answer exact match, token F1, repair rate, and inference time |
 
-## Minimal controlled experiment
+## Expanded controlled experiment
 
-### Research question
+The [expanded HotpotQA pilot](results/label-expanded-pilot-01/README.md) includes the saved predictions, report tables, and instructions to reproduce the results on CPU.
 
-Under which evidence conditions does diagnosing a failure before correction outperform selecting a correction directly, using the same models, actions, and computation budget?
+
