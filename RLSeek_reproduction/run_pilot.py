@@ -11,6 +11,7 @@ ap.add_argument("--n-per-task", type=int, default=20)
 ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--ragtruth", default="RAGTruth/dataset")
 ap.add_argument("--reward", default="RLSeek/verl/verl/utils/reward_score/ragtruth_grpo.py")
+ap.add_argument("--prompts-dir", default="RLSeek")
 ap.add_argument("--temperature", type=float, default=0.6)
 ap.add_argument("--top-p", type=float, default=0.95)
 ap.add_argument("--num-ctx", type=int, default=8192)
@@ -38,8 +39,8 @@ def source_text(s):
         return f"Question: {si['question']}\n{si['passages']}"
     return si if isinstance(si, str) else str(si)
 
-templates = {"plain": open("prompts/plain_cot.txt").read().strip(),
-             "quote": open("prompts/quote_first.txt").read().strip()}
+templates = {"plain": open(f"{a.prompts_dir}/plain_cot.txt").read().strip(),
+             "quote": open(f"{a.prompts_dir}/quote_first.txt").read().strip()}
 
 def ask(prompt):
     r = requests.post("http://localhost:11434/api/chat", timeout=1800, json={
