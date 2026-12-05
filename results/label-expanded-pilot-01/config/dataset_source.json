@@ -1,0 +1,10 @@
+{
+  "repo_id": "hotpotqa/hotpot_qa",
+  "config": "distractor",
+  "revision": "1908d6afbbead072334abe2965f91bd2709910ab",
+  "seed": 180,
+  "targets": {
+    "train": 200,
+    "validation": 100
+  }
+}

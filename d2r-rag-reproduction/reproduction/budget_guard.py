@@ -3,6 +3,8 @@
 Reservations are never refunded, including on failure. This overestimates spend
 and charges retries to the same allowance. Not an account-wide billing limit.
 """
+from contextvars import ContextVar
+
 import fcntl
 import json
 import os
@@ -12,7 +14,7 @@ import time
 # USD nanodollars per token, verified against official GPT-4o-mini pricing.
 INPUT_RATE = 150
 OUTPUT_RATE = 600
-LIMIT = 1_000_000_000  # $1
+LIMIT = 10_000_000_000  # $10 cumulative
 MAX_REQUESTS = 40
 MAX_OUTPUT = 512
 MAX_INPUT_BYTES = 32_768
@@ -106,21 +108,54 @@ def guard_request(request, ledger):
                          content=encoded, extensions=extensions)
 
 
-def install(ledger):
+chat_case = ContextVar("d2r_chat_case", default=None)
+
+
+def install(ledger, *, chat_log=None, case_phase="draft_case"):
     import httpx
     if getattr(httpx.Client.send, '_d2r_guard', False):
         raise RuntimeError('Budget guard is already installed')
     sync_send, async_send = httpx.Client.send, httpx.AsyncClient.send
 
+    def should_log(request):
+        return chat_log is not None and "d2r_reservation" in request.extensions
+
+    def record(request, response):
+        case_id = chat_case.get()
+        row = {
+            "case_id": case_id,
+            "phase": "setup" if case_id is None else case_phase,
+            "request": json.loads(request.content),
+            "status_code": response.status_code,
+        }
+        if response.is_success:
+            try:
+                row["response"] = response.json()
+            except ValueError:
+                row["response"] = response.text
+        with chat_log.open("a", encoding="utf-8") as stream:
+            fcntl.flock(stream, fcntl.LOCK_EX)
+            stream.write(json.dumps(row, ensure_ascii=False) + "\n")
+
     def send(client, request, *args, **kwargs):
         request = guard_request(request, ledger) or request
         kwargs['follow_redirects'] = False
-        return sync_send(client, request, *args, **kwargs)
+        response = sync_send(client, request, *args, **kwargs)
+        if should_log(request):
+            if response.is_success:
+                response.read()
+            record(request, response)
+        return response
 
     async def asend(client, request, *args, **kwargs):
         request = guard_request(request, ledger) or request
         kwargs['follow_redirects'] = False
-        return await async_send(client, request, *args, **kwargs)
+        response = await async_send(client, request, *args, **kwargs)
+        if should_log(request):
+            if response.is_success:
+                await response.aread()
+            record(request, response)
+        return response
 
     send._d2r_guard = True
     httpx.Client.send = send

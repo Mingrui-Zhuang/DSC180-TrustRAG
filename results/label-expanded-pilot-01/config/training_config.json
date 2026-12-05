@@ -1,0 +1,30 @@
+{
+  "run_id": "label-expanded-pilot-01",
+  "training_config": {
+    "alpha": 2.0,
+    "budgets": {
+      "latency_s": 8.27073194179684,
+      "vram_mb": 24.02783203125
+    },
+    "calibration": "b8b835c2f69422eda680fe1e5f5a6e5d8f9b133644fe90042603af70c28658e9",
+    "drafts": "98a41e30f623667284e5234eaff8b7419651ba90d4b901a4261b3390053e1b1c",
+    "epochs": 2,
+    "feature_code": "6c34e1aa4b7887228205a6de8bdc7fb0f48f40eead8ff36dfe6787e61b02fe69",
+    "routing_verifier": "v1",
+    "runtime": {
+      "gpu": "NVIDIA GeForce GTX 1080 Ti",
+      "numpy": "1.26.4",
+      "python": "3.11.9 | packaged by conda-forge | (main, Apr 19 2024, 18:36:13) [GCC 12.3.0]",
+      "torch": "2.5.1+cu121"
+    },
+    "seed": 180,
+    "split": "0fdad4607e67b437192ba71705991f8028c922c212e17dc56e24e7da629b2970",
+    "templates": "d901a60ff86c9398398c2a5fff493f55df889e5563319d00c25dbfe39426b85f",
+    "trainer": "ededa1139ea84b5403e0bb20269696ef54b71b80264aeb9feae7dbb7c5831b39",
+    "verifier_diagnosis": "4a40b24b1c33abcd2d7d38be01499ac082e346085e76e59142087962aa870e03"
+  },
+  "training_steps": 292,
+  "validation_cases": 300,
+  "bootstrap_seed": 180,
+  "bootstrap_samples": 10000
+}
