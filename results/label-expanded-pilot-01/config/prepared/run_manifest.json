@@ -1,0 +1,35 @@
+{
+  "source": {
+    "repo_id": "hotpotqa/hotpot_qa",
+    "config": "distractor",
+    "revision": "1908d6afbbead072334abe2965f91bd2709910ab",
+    "seed": 180,
+    "targets": {
+      "train": 200,
+      "validation": 100
+    }
+  },
+  "counts": {
+    "train": {
+      "questions": 200,
+      "contexts": 600,
+      "rejected": {
+        "no_balanced_context_triplet": 96,
+        "too_few_distinct_articles": 1
+      }
+    },
+    "validation": {
+      "questions": 100,
+      "contexts": 300,
+      "rejected": {
+        "no_balanced_context_triplet": 72,
+        "previous_or_duplicate_question": 4,
+        "too_few_distinct_articles": 2
+      }
+    }
+  },
+  "primary_articles": 2091,
+  "secondary_articles": 500,
+  "max_prompt_tokens": 1083,
+  "max_prompt_token_spread": 123
+}

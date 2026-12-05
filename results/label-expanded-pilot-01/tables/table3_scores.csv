@@ -1,0 +1,5 @@
+condition,em_draft,em_without_label,em_with_label,f1_draft,f1_without_label,f1_with_label
+clean_complete,61.00,59.00,58.00,76.37,74.79,73.39
+complete_distractors,57.00,54.00,54.00,73.09,68.85,69.31
+missing_support,26.00,37.00,44.00,35.90,52.51,59.65
+overall,48.00,50.00,52.00,61.79,65.38,67.45

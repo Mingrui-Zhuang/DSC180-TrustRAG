@@ -1,0 +1,5 @@
+condition,flagged,correct_flagged,fix_without,harm_without,fix_with,harm_with
+clean_complete,21,9,1,3,0,3
+complete_distractors,20,9,0,3,0,3
+missing_support,61,8,13,2,19,1
+overall,102,26,14,8,19,7

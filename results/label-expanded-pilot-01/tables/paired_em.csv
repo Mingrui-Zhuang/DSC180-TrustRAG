@@ -1,0 +1,6 @@
+contrast,points,lower95,upper95
+clean_complete,-1.000,-3.000,0.000
+complete_distractors,0.000,0.000,0.000
+missing_support,7.000,1.000,14.000
+overall,2.000,-0.333,4.333
+missing_minus_mean_complete,7.500,1.500,14.000

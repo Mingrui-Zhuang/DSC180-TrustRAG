@@ -1,0 +1,9 @@
+condition,verifier,NO_FAILURE,INSUFFICIENT_EVIDENCE_FAILURE,WRONG_RESPONSE_FAILURE,WRONG_PREDICATE_FAILURE
+clean_complete,v0,72,9,13,6
+clean_complete,v1,79,0,15,6
+complete_distractors,v0,74,7,12,7
+complete_distractors,v1,80,0,13,7
+missing_support,v0,37,15,44,4
+missing_support,v1,39,7,50,4
+overall,v0,183,31,69,17
+overall,v1,198,7,78,17

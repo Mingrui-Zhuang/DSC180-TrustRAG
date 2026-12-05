@@ -1,0 +1,5 @@
+condition,different_actions,different_answers,overflow
+clean_complete,17,2,27
+complete_distractors,13,2,31
+missing_support,56,20,32
+overall,86,24,90
