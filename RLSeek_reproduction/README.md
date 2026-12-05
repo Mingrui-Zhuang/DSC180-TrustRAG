@@ -16,9 +16,6 @@ In a smaller-scale verification experiment of *RLSeek: Evidence-Grounded Reasoni
 ## Files
 - `run_pilot.py`: builds the sample, runs both prompts, scores with RLSeek's `ragtruth_grpo.compute_score`
 - `prompts/plain_cot.txt`, `prompts/quote_first.txt`: the exact prompts (`@@SRC@@` and `@@RESP@@` are filled in per example)
-- `sample_ids.csv`: the 60 RAGTruth test response IDs with task labels, so the same 20 per task can be evaluated
-- `results.csv`: mean span-F1 per prompt; `results_by_task.csv`: span-F1 per task
-- `predictions.csv`: per-example raw model outputs and span-F1, for checking the scoring
 - `requirements.txt`: Python dependencies
 
 ## Settings
