@@ -35,7 +35,7 @@ git clone https://github.com/ParticleMedia/RAGTruth.git
 git clone https://github.com/WaldenRUC/RLSeek.git
 pip install -r requirements.txt
 ollama pull qwen2.5:3b
-python run_pilot.py --model qwen2.5:3b --n-per-task 20
+python run_pilot.py --model qwen2.5:3b --n-per-task 20 --prompts-dir .
 ```
 This writes `sample_ids.csv`, `predictions.csv`, `results.csv`, and `results_by_task.csv`. Expect roughly an hour or more on a laptop. Because sampling uses temperature 0.6, small differences from the reported numbers are expected on rerun.
 
