@@ -2,11 +2,11 @@
 
 UC San Diego DSC180A capstone project on failure diagnosis and repair in retrieval-augmented generation (RAG).
 
+**Research question:** Under which evidence conditions does an explicit failure diagnosis help a RAG system choose a better repair when both policies use the same verification signals, repair actions, and budget settings?
+
 ## Project Google Doc
 
 [Project document](https://docs.google.com/document/d/1ohdW_3jHLRIEzxRnfOUgj9z-SVmoA4Xx6PHHZ1OWyjs/edit?tab=t.7dyc803eynwn)
-
-**Research question:** Under which evidence conditions does an explicit failure diagnosis help a RAG system choose a better repair when both policies use the same verification signals, repair actions, and budget settings?
 
 ## Experiments
 
