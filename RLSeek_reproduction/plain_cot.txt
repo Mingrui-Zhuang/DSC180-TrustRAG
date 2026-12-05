@@ -1,0 +1,9 @@
+You are checking an LLM response against its source for hallucinations (content that contradicts the source or is not supported by it).
+
+### Source
+@@SRC@@
+
+### Response
+@@RESP@@
+
+Think step by step, then Finally, output the result on its own line, after all steps, exactly as: {"hallucination list": ["span 1", "span 2"]}. Use an empty list [] if there is no hallucination. Each span must be copied exactly from the response and contain no curly braces.
