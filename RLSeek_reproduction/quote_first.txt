@@ -1,0 +1,13 @@
+You are checking an LLM response against its source for hallucinations (content that contradicts the source or is not supported by it).
+
+### Source
+@@SRC@@
+
+### Response
+@@RESP@@
+
+Verify the response step by step. Format each step as:
+## Step N: <briefly state what you check>
+<quote>verbatim, shortest relevant evidence copied from the source</quote>
+<explain whether the checked part is supported or hallucinated>
+Every step MUST contain at least one <quote>. Quotes must be copied exactly from the source. If key evidence is missing, say so. Finally, output the result on its own line, after all steps, exactly as: {"hallucination list": ["span 1", "span 2"]}. Use an empty list [] if there is no hallucination. Each span must be copied exactly from the response and contain no curly braces.
