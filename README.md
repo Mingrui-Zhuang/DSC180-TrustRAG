@@ -20,6 +20,19 @@ We used the released D2R-RAG code to evaluate repair policies on 500 held-out Ho
 
 This experiment measures reference-answer containment. The expanded pilot below uses normalized exact match and token F1.
 
+### RLSeek prompting pilot
+
+We used Qwen2.5-3B through Ollama to compare plain reasoning with a quote-first prompt on 60 RAGTruth responses, with 20 responses per task. Mean per-response span F1 rose from 19.4 to 21.2 on a 0–100 scale. This was a single prompting run without additional training. The published study aggregates span F1 differently, so the scores use different scales of aggregation.
+
+[Prompts, runner, dependencies, and reproduction instructions](RLSeek_reproduction/README.md)
+
+### RAG Error Classification (RAGEC)
+
+We ran the released RAGEC pipeline on DragonBall-EN and archived the answer-judge outputs and predicted error labels. This run examines where failures are diagnosed in the RAG pipeline.
+
+- [Setup and run instructions](rag-error-classification/README.md)
+- [Saved DragonBall-EN results](rag-error-classification/outputs/dragonball/run0-dragon/)
+
 ### Expanded pilot on explicit failure labels
 
 We trained on 200 HotpotQA distractor questions and evaluated on 100 disjoint questions. Each question appears under three controlled evidence conditions. Both LinUCB policies start from the same draft, use the same verifier to decide when to repair, and choose from the same 11 actions. One policy receives the predicted failure label. The other masks that label.
@@ -57,6 +70,8 @@ A successful comparison prints no differences from `diff`. The evaluator checks 
 | [`results/label-expanded-pilot-01/`](results/label-expanded-pilot-01/) | Evaluation script, saved predictions, references, run configuration, and expected tables |
 | [`results/label-expanded-pilot-01/config/`](results/label-expanded-pilot-01/config/) | Pinned dataset source, split manifests, action calibration, and training configuration |
 | [`d2r-rag-reproduction/patches/expanded-pilot.patch`](d2r-rag-reproduction/patches/expanded-pilot.patch) | Source changes used for the expanded pilot |
+| [`RLSeek_reproduction/`](RLSeek_reproduction/) | Prompt files, pilot runner, dependencies, and reported span F1 |
+| [`rag-error-classification/`](rag-error-classification/) | RAGEC code, setup instructions, and archived DragonBall-EN outputs |
 
 The [expanded pilot README](results/label-expanded-pilot-01/README.md) documents the evaluation inputs, scoring rules, and how to export predictions from an existing run. Generating fresh predictions or training the policies requires the experiment environment, GPU resources, and model access. Fresh model calls can produce different answers.
 
